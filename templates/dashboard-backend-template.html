@@ -1,0 +1,508 @@
+<div class="dashboard-backend">
+    <!-- Navbar Principal -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary fixed-top">
+        <div class="container-fluid">
+            <!-- Brand -->
+            <a class="navbar-brand" href="#/dashboard">
+                <i class="fas fa-building-columns me-2"></i>
+                <span>TrámitesFacil</span>
+                <span class="version">v2.0</span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="navbar-nav d-none d-lg-flex">
+                <a class="nav-link active" href="#/dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a class="nav-link" href="#/tramites">
+                    <i class="fas fa-tasks"></i>
+                    <span>Trámites</span>
+                </a>
+                <a class="nav-link" href="#/oficinas">
+                    <i class="fas fa-building"></i>
+                    <span>Oficinas</span>
+                </a>
+                <a class="nav-link" href="#/reservar-turno">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Turnos</span>
+                </a>
+                <a class="nav-link" href="#/estadisticas">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Estadísticas</span>
+                </a>
+                <a class="nav-link" href="#/configuracion">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                </a>
+                <div class="nav-divider"></div>
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Salir</span>
+                </a>
+            </div>
+
+            <!-- Usuario y Notificaciones -->
+            <div class="navbar-nav ms-auto d-flex align-items-center">
+                <!-- Notificaciones -->
+                <div class="dropdown">
+                    <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li class="dropdown-header">Notificaciones</li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-calendar-check text-success me-2"></i>
+                            Turno confirmado - DNI
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-info-circle text-info me-2"></i>
+                            Recordatorio: Licencia de conducir
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                            Documento requerido para habilitación comercial
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#/notificaciones">Ver todas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Usuario -->
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <span class="d-none d-lg-inline ms-2">Usuario Demo</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#/perfil">
+                            <i class="fas fa-user me-2"></i>
+                            Mi Perfil
+                        </a></li>
+                        <li><a class="dropdown-item" href="#/configuracion">
+                            <i class="fas fa-cog me-2"></i>
+                            Configuración
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>
+                            Cerrar Sesión
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#/dashboard">
+                        <i class="fas fa-home me-2"></i>Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#/tramites">
+                        <i class="fas fa-tasks me-2"></i>Trámites
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#/oficinas">
+                        <i class="fas fa-building me-2"></i>Oficinas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#/reservar-turno">
+                        <i class="fas fa-calendar-plus me-2"></i>Turnos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#/estadisticas">
+                        <i class="fas fa-chart-bar me-2"></i>Estadísticas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#/configuracion">
+                        <i class="fas fa-cog me-2"></i>Configuración
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <hr class="dropdown-divider">
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Salir
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sidebar para móviles -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-building"></i>
+                TrámitesFacil
+            </div>
+            <button class="sidebar-close" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item active">
+                <a href="#/dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#/tramites">
+                    <i class="fas fa-tasks"></i>
+                    <span>Trámites</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#/oficinas">
+                    <i class="fas fa-building"></i>
+                    <span>Oficinas</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#/reservar-turno">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Turnos</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#/estadisticas">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Estadísticas</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#/configuracion">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                </a>
+            </li>
+            <li class="menu-divider"></li>
+            <li class="menu-item">
+                <a href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Salir</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Overlay para sidebar móvil -->
+        <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+        <!-- Header de contenido -->
+        <div class="content-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h1 class="page-title">
+                        <i class="fas fa-home me-2"></i>
+                        Panel de Control
+                    </h1>
+                    <p class="text-muted">Bienvenido al sistema integral de gestión municipal</p>
+                </div>
+                <div class="col-auto">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" onclick="exportarDatos()">
+                            <i class="fas fa-download me-2"></i>
+                            Exportar
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="imprimirReporte()">
+                            <i class="fas fa-print me-2"></i>
+                            Imprimir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid mb-4">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card bg-primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">2,456</h3>
+                            <p class="stat-label">Usuarios Activos</p>
+                            <small class="stat-detail">
+                                <i class="fas fa-arrow-up"></i> 12% este mes
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card bg-success">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">8,234</h3>
+                            <p class="stat-label">Turnos Gestionados</p>
+                            <small class="stat-detail">
+                                <i class="fas fa-arrow-up"></i> 8% esta semana
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card bg-warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">3,567</h3>
+                            <p class="stat-label">Trámites Procesados</p>
+                            <small class="stat-detail">
+                                <i class="fas fa-arrow-up"></i> 23% este mes
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card bg-info">
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">124</h3>
+                            <p class="stat-label">Oficinas Activas</p>
+                            <small class="stat-detail">
+                                <i class="fas fa-check"></i> Todas operativas
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos y Reportes -->
+        <div class="row mb-4">
+            <!-- Gráfico de Trámites por Mes -->
+            <div class="col-lg-8 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Trámites por Mes
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="tramitesChart" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trámites Más Solicitados -->
+            <div class="col-lg-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list-alt me-2"></i>
+                            Top 5 Trámites
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>DNI - Renovación</span>
+                                <span class="badge bg-primary">1,245</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Licencia de Conducir</span>
+                                <span class="badge bg-primary">987</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Partida de Nacimiento</span>
+                                <span class="badge bg-primary">654</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Habilitación Comercial</span>
+                                <span class="badge bg-primary">432</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Certificado de Antecedentes</span>
+                                <span class="badge bg-primary">321</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actividad Reciente -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-history me-2"></i>
+                            Actividad Reciente
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Usuario</th>
+                                        <th>Acción</th>
+                                        <th>Trámite</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2024-01-15 09:30</td>
+                                        <td>Juan Pérez</td>
+                                        <td><span class="badge bg-success">Completado</span></td>
+                                        <td>DNI - Renovación</td>
+                                        <td><span class="badge bg-success">Finalizado</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info" onclick="verDetalles(1)">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-primary" onclick="descargarComprobante(1)">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-15 10:15</td>
+                                        <td>María García</td>
+                                        <td><span class="badge bg-info">Iniciado</span></td>
+                                        <td>Licencia de Conducir</td>
+                                        <td><span class="badge bg-info">En Proceso</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info" onclick="verDetalles(2)">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-warning" onclick="cancelarTramite(2)">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-14 14:45</td>
+                                        <td>Carlos López</td>
+                                        <td><span class="badge bg-success">Completado</span></td>
+                                        <td>Habilitación Comercial</td>
+                                        <td><span class="badge bg-success">Aprobado</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info" onclick="verDetalles(3)">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-primary" onclick="descargarComprobante(3)">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-14 16:20</td>
+                                        <td>Ana Rodríguez</td>
+                                        <td><span class="badge bg-warning">Pendiente</span></td>
+                                        <td>Certificado de Antecedentes</td>
+                                        <td><span class="badge bg-warning">Revisión</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info" onclick="verDetalles(4)">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-success" onclick="aprobarTramite(4)">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Widgets Adicionales -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-bell me-2"></i>
+                            Notificaciones del Sistema
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Nueva actualización:</strong> Se ha actualizado el módulo de pagos online.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Mantenimiento:</strong> El sistema estará en mantenimiento el próximo domingo de 02:00 a 06:00 hs.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-tasks me-2"></i>
+                            Acciones Rápidas
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="nuevoTramite()">
+                                <i class="fas fa-plus me-2"></i>
+                                Nuevo Trámite
+                            </button>
+                            <button class="btn btn-outline-success" onclick="verTurnos()">
+                                <i class="fas fa-calendar me-2"></i>
+                                Gestionar Turnos
+                            </button>
+                            <button class="btn btn-outline-info" onclick="verUsuarios()">
+                                <i class="fas fa-users me-2"></i>
+                                Ver Usuarios
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="generarReporte()">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                Generar Reporte
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Overlay de carga -->
+    <div id="loadingOverlay" class="loading-overlay d-none">
+        <div class="loading-spinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
+    </div>
+</div>

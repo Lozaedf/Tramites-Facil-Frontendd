@@ -1,0 +1,228 @@
+<div class="tramites-page">
+    <!-- Header con navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#/dashboard">
+                <i class="fas fa-building"></i> TrámitesFacil
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#/dashboard">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                <a class="nav-link" href="#/tramites">
+                    <i class="fas fa-file-alt"></i> Mis Trámites
+                </a>
+                <a class="nav-link" href="#" onclick="simpleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar de categorías -->
+            <div class="col-lg-3 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list"></i> Categorías
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush" id="categoriaList">
+                            <a href="#" class="list-group-item list-group-item-action active" data-categoria="todos">
+                                <i class="fas fa-th"></i> Todos los trámites
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-categoria="salud">
+                                <i class="fas fa-heartbeat"></i> Salud
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-categoria="educacion">
+                                <i class="fas fa-graduation-cap"></i> Educación
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-categoria="comercio">
+                                <i class="fas fa-store"></i> Comercio
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-categoria="construccion">
+                                <i class="fas fa-hard-hat"></i> Construcción
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-categoria="vehiculos">
+                                <i class="fas fa-car"></i> Vehículos
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-categoria="varios">
+                                <i class="fas fa-ellipsis-h"></i> Varios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido de trámites -->
+            <div class="col-lg-9">
+                <!-- Barra de búsqueda -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="searchTramite" placeholder="Buscar trámite...">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select" id="ordenTramites">
+                                    <option value="nombre">Ordenar por nombre</option>
+                                    <option value="popularidad">Más populares</option>
+                                    <option value="tiempo">Más rápidos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catálogo de trámites -->
+                <div id="catalogoTramites" class="row">
+                    <!-- Los trámites se cargarán dinámicamente -->
+                </div>
+
+                <!-- Formulario de trámite (inicialmente oculto) -->
+                <div id="formularioTramite" class="card shadow-sm d-none">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-edit"></i>
+                            <span id="tituloFormulario">Iniciar Trámite</span>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="tramiteForm">
+                            <!-- Información del trámite seleccionado -->
+                            <div class="alert alert-info">
+                                <h6 id="nombreTramiteSeleccionado"></h6>
+                                <p id="descripcionTramiteSeleccionado" class="mb-0"></p>
+                            </div>
+
+                            <!-- Datos personales -->
+                            <h6 class="mb-3">Datos Personales</h6>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombre completo *</label>
+                                    <input type="text" class="form-control" id="nombreCompleto" required>
+                                    <div class="invalid-feedback">Por favor, ingrese su nombre completo</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">DNI *</label>
+                                    <input type="text" class="form-control" id="dni" pattern="[0-9]{7,8}" required>
+                                    <div class="invalid-feedback">DNI inválido (debe tener 7 u 8 dígitos)</div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                    <div class="invalid-feedback">Por favor, ingrese un email válido</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" id="telefono" pattern="[0-9]{10}" required>
+                                    <div class="invalid-feedback">Teléfono inválido</div>
+                                </div>
+                            </div>
+
+                            <!-- Campos específicos del trámite -->
+                            <div id="camposEspecificos">
+                                <!-- Se cargarán dinámicamente según el trámite -->
+                            </div>
+
+                            <!-- Documentos requeridos -->
+                            <h6 class="mb-3">Documentos Requeridos</h6>
+                            <div id="documentosRequeridos" class="mb-4">
+                                <!-- Se cargarán dinámicamente -->
+                            </div>
+
+                            <!-- Términos y condiciones -->
+                            <div class="form-check mb-3">
+                                <input type="checkbox" class="form-check-input" id="aceptaTerminos" required>
+                                <label class="form-check-label" for="aceptaTerminos">
+                                    Acepto los términos y condiciones y autorizo el tratamiento de mis datos personales *
+                                </label>
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary" onclick="tramitesManager.cancelarFormulario()">
+                                    <i class="fas fa-arrow-left"></i> Volver
+                                </button>
+                                <div>
+                                    <button type="button" class="btn btn-outline-primary me-2" onclick="tramitesManager.guardarBorrador()">
+                                        <i class="fas fa-save"></i> Guardar Borrador
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-check"></i> Enviar Trámite
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Confirmación del trámite -->
+                <div id="confirmacionTramite" class="card shadow-sm d-none">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-check-circle"></i> Trámite Iniciado Correctamente
+                        </h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-file-check text-success" style="font-size: 4rem;"></i>
+                        </div>
+                        <h5>Su trámite ha sido registrado</h5>
+                        <p class="text-muted">Número de seguimiento: <strong id="numeroSeguimiento"></strong></p>
+                        <p class="mb-4">Hemos enviado un correo electrónico con los detalles de su trámite.</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-primary" onclick="tramitesManager.verSeguimiento()">
+                                <i class="fas fa-search"></i> Ver Seguimiento
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="tramitesManager.nuevoTramite()">
+                                <i class="fas fa-plus"></i> Nuevo Trámite
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="window.location.hash='#/dashboard'">
+                                <i class="fas fa-home"></i> Ir al Inicio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de carga de documentos -->
+    <div class="modal fade" id="documentoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cargar Documento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Seleccione el archivo</label>
+                        <input type="file" class="form-control" id="documentoFile" accept=".pdf,.jpg,.jpeg,.png">
+                        <div class="form-text">Formatos permitidos: PDF, JPG, PNG (Máx. 5MB)</div>
+                    </div>
+                    <div class="progress" style="display: none;">
+                        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="tramitesManager.subirDocumento()">Subir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

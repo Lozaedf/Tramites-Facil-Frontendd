@@ -1,0 +1,368 @@
+<div class="oficinas-page">
+    <!-- Header con navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#/dashboard">
+                <i class="fas fa-building"></i> TrámitesFacil
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#/dashboard">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                <a class="nav-link" href="#/oficinas">
+                    <i class="fas fa-map-marker-alt"></i> Oficinas
+                </a>
+                <button class="btn btn-outline-light btn-sm" onclick="oficinasManager.mostrarFormularioRegistro()">
+                    <i class="fas fa-plus"></i> Nueva Oficina
+                </button>
+                <a class="nav-link" href="#" onclick="simpleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container mt-4">
+        <!-- Filtros y búsqueda -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="searchOficina" placeholder="Buscar oficina...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="filtroServicio">
+                            <option value="">Todos los servicios</option>
+                            <option value="tramites">Trámites Generales</option>
+                            <option value="salud">Servicios de Salud</option>
+                            <option value="educacion">Educación</option>
+                            <option value="comercio">Comercio</option>
+                            <option value="hacienda">Hacienda</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="filtroZona">
+                            <option value="">Todas las zonas</option>
+                            <option value="centro">Centro</option>
+                            <option value="norte">Norte</option>
+                            <option value="sur">Sur</option>
+                            <option value="este">Este</option>
+                            <option value="oeste">Oeste</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-outline-primary w-100" onclick="oficinasManager.usarMiUbicacion()">
+                            <i class="fas fa-location-arrow"></i> Cerca de mí
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista de lista y mapa -->
+        <div class="row">
+            <!-- Lista de oficinas -->
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>
+                        <i class="fas fa-list"></i> Oficinas Disponibles
+                        <span class="badge bg-primary ms-2" id="contadorOficinas">0</span>
+                    </h5>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-secondary active" onclick="oficinasManager.cambiarVista('lista')">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="oficinasManager.cambiarVista('grid')">
+                            <i class="fas fa-th"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="listaOficinas" style="max-height: 600px; overflow-y: auto;">
+                    <!-- Las oficinas se cargarán dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Mapa -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0">
+                            <i class="fas fa-map"></i> Mapa de Oficinas
+                        </h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="mapaOficinas" style="height: 600px; position: relative;">
+                            <!-- Placeholder para el mapa -->
+                            <div class="d-flex align-items-center justify-content-center h-100 bg-light">
+                                <div class="text-center">
+                                    <i class="fas fa-map-marked-alt fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">Mapa interactivo de oficinas</p>
+                                    <small class="text-muted">Se integrará con Google Maps o Leaflet</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de registro de oficina (modal) -->
+        <div class="modal fade" id="registroOficinaModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">
+                            <i class="fas fa-plus-circle"></i> Registrar Nueva Oficina
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="oficinaRegistroForm">
+                            <!-- Datos básicos -->
+                            <h6 class="mb-3 text-primary">Información Básica</h6>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombre de la Oficina *</label>
+                                    <input type="text" class="form-control" id="nombreOficina" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo de Oficina *</label>
+                                    <select class="form-select" id="tipoOficina" required>
+                                        <option value="">Seleccionar...</option>
+                                        <option value="municipal">Municipal</option>
+                                        <option value="provincial">Provincial</option>
+                                        <option value="nacional">Nacional</option>
+                                        <option value="privada">Privada Autorizada</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-8">
+                                    <label class="form-label">Dirección *</label>
+                                    <input type="text" class="form-control" id="direccionOficina" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Código Postal</label>
+                                    <input type="text" class="form-control" id="codigoPostal">
+                                </div>
+                            </div>
+
+                            <!-- Contacto -->
+                            <h6 class="mb-3 text-primary">Información de Contacto</h6>
+                            <div class="row mb-4">
+                                <div class="col-md-4">
+                                    <label class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" id="telefonoOficina" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="emailOficina">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Página Web</label>
+                                    <input type="url" class="form-control" id="webOficina" placeholder="https://...">
+                                </div>
+                            </div>
+
+                            <!-- Ubicación -->
+                            <h6 class="mb-3 text-primary">Ubicación Geográfica</h6>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Latitud</label>
+                                    <input type="number" step="0.000001" class="form-control" id="latitud" placeholder="Ej: -34.603683">
+                                    <div class="form-text">
+                                        <button type="button" class="btn btn-sm btn-link" onclick="oficinasManager.obtenerCoordenadas()">
+                                            <i class="fas fa-map-marker-alt"></i> Obtener del mapa
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Longitud</label>
+                                    <input type="number" step="0.000001" class="form-control" id="longitud" placeholder="Ej: -58.381557">
+                                </div>
+                            </div>
+
+                            <!-- Horarios -->
+                            <h6 class="mb-3 text-primary">Horarios de Atención</h6>
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Día</th>
+                                                    <th>Apertura</th>
+                                                    <th>Cierre</th>
+                                                    <th>Abierto</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Lunes</td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="08:00" id="horarioLunesInicio"></td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="12:00" id="horarioLunesFin"></td>
+                                                    <td><input type="checkbox" class="form-check-input" checked id="lunesAbierto"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Martes</td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="08:00" id="horarioMartesInicio"></td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="12:00" id="horarioMartesFin"></td>
+                                                    <td><input type="checkbox" class="form-check-input" checked id="martesAbierto"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Miércoles</td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="08:00" id="horarioMiercolesInicio"></td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="12:00" id="horarioMiercolesFin"></td>
+                                                    <td><input type="checkbox" class="form-check-input" checked id="miercolesAbierto"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Jueves</td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="08:00" id="horarioJuevesInicio"></td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="12:00" id="horarioJuevesFin"></td>
+                                                    <td><input type="checkbox" class="form-check-input" checked id="juevesAbierto"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Viernes</td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="08:00" id="horarioViernesInicio"></td>
+                                                    <td><input type="time" class="form-control form-control-sm" value="12:00" id="horarioViernesFin"></td>
+                                                    <td><input type="checkbox" class="form-check-input" checked id="viernesAbierto"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Sábado</td>
+                                                    <td><input type="time" class="form-control form-control-sm" id="horarioSabadoInicio"></td>
+                                                    <td><input type="time" class="form-control form-control-sm" id="horarioSabadoFin"></td>
+                                                    <td><input type="checkbox" class="form-check-input" id="sabadoAbierto"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Servicios -->
+                            <h6 class="mb-3 text-primary">Servicios Ofrecidos</h6>
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="row g-2" id="serviciosOficina">
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="servTramites" value="tramites">
+                                                <label class="form-check-label" for="servTramites">Trámites Generales</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="servSalud" value="salud">
+                                                <label class="form-check-label" for="servSalud">Servicios de Salud</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="servEducacion" value="educacion">
+                                                <label class="form-check-label" for="servEducacion">Educación</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="servComercio" value="comercio">
+                                                <label class="form-check-label" for="servComercio">Comercio</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="servHacienda" value="hacienda">
+                                                <label class="form-check-label" for="servHacienda">Hacienda</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="servUrbanismo" value="urbanismo">
+                                                <label class="form-check-label" for="servUrbanismo">Urbanismo</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Capacidad -->
+                            <h6 class="mb-3 text-primary">Capacidad de Atención</h6>
+                            <div class="row mb-4">
+                                <div class="col-md-4">
+                                    <label class="form-label">Capacidad máxima simultánea</label>
+                                    <input type="number" class="form-control" id="capacidadMaxima" min="1" max="500" value="50">
+                                    <div class="form-text">Número de personas que pueden atenderse simultáneamente</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Tiempo promedio de atención (minutos)</label>
+                                    <input type="number" class="form-control" id="tiempoAtencion" min="5" max="120" value="15">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Turnos por día</label>
+                                    <input type="number" class="form-control" id="turnosDia" min="1" max="200" value="100">
+                                </div>
+                            </div>
+
+                            <!-- Fotografías -->
+                            <h6 class="mb-3 text-primary">Fotografías de la Oficina</h6>
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="border-dashed rounded p-3 text-center" id="dropZone">
+                                        <i class="fas fa-cloud-upload-alt fa-2x text-muted mb-2"></i>
+                                        <p class="mb-1">Arrastre las imágenes aquí o haga clic para seleccionar</p>
+                                        <small class="text-muted">Formatos: JPG, PNG (Máx. 2MB por imagen)</small>
+                                        <input type="file" class="d-none" id="fotosOficina" multiple accept="image/*">
+                                    </div>
+                                    <div id="previewFotos" class="row mt-3">
+                                        <!-- Las vistas previas se agregarán aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" onclick="oficinasManager.guardarBorrador()">
+                            <i class="fas fa-save"></i> Guardar Borrador
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="oficinasManager.registrarOficina()">
+                            <i class="fas fa-check"></i> Registrar Oficina
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de detalles de oficina -->
+        <div class="modal fade" id="detalleOficinaModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-info text-white">
+                        <h5 class="modal-title" id="tituloDetalleOficina">
+                            <i class="fas fa-info-circle"></i> Detalles de la Oficina
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" id="contenidoDetalleOficina">
+                        <!-- Los detalles se cargarán dinámicamente -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary" id="btnSacarTurno">
+                            <i class="fas fa-calendar-plus"></i> Sacar Turno
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

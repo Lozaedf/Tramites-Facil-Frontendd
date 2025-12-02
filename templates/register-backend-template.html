@@ -1,0 +1,208 @@
+<div class="register-page">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#/">
+                <i class="fas fa-building-columns me-2"></i>
+                <span>TrámitesFacil</span>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#/login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Iniciar Sesión</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <div class="register-container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <!-- Logo -->
+                        <div class="text-center mb-4">
+                            <div class="logo">
+                                <i class="fas fa-building"></i>
+                                TrámitesFacil
+                            </div>
+                            <p class="text-muted">Crea tu cuenta para acceder a todos los servicios</p>
+                        </div>
+
+                        <!-- Formulario -->
+                        <form id="registerBackendForm" novalidate>
+                            <!-- Nombre -->
+                            <div class="form-group mb-3">
+                                <label for="nombre" class="form-label">
+                                    <i class="fas fa-user me-2"></i>
+                                    Nombre completo
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="nombre"
+                                           name="nombre"
+                                           placeholder="Ingrese su nombre completo"
+                                           required>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-2"></i>
+                                    Correo electrónico
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <input type="email"
+                                           class="form-control"
+                                           id="email"
+                                           name="email"
+                                           placeholder="ejemplo@correo.com"
+                                           required>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <!-- DNI -->
+                            <div class="form-group mb-3">
+                                <label for="dni" class="form-label">
+                                    <i class="fas fa-id-card me-2"></i>
+                                    DNI
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-id-card"></i>
+                                    </span>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="dni"
+                                           name="dni"
+                                           placeholder="Número de DNI sin puntos ni guiones"
+                                           maxlength="8"
+                                           pattern="[0-9]{7,8}"
+                                           required>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div class="form-group mb-3">
+                                <label for="telefono" class="form-label">
+                                    <i class="fas fa-phone me-2"></i>
+                                    Teléfono
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-phone"></i>
+                                    </span>
+                                    <input type="tel"
+                                           class="form-control"
+                                           id="telefono"
+                                           name="telefono"
+                                           placeholder="Número de teléfono con código de área"
+                                           required>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <!-- Contraseña -->
+                            <div class="form-group mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>
+                                    Contraseña
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password"
+                                           class="form-control"
+                                           id="password"
+                                           name="password"
+                                           placeholder="Mínimo 8 caracteres"
+                                           minlength="8"
+                                           required>
+                                    <span class="input-group-text toggle-password" onclick="togglePassword('password')">
+                                        <i class="fas fa-eye" id="password-toggle-icon"></i>
+                                    </span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <!-- Confirmar Contraseña -->
+                            <div class="form-group mb-3">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>
+                                    Confirmar contraseña
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password"
+                                           class="form-control"
+                                           id="confirm_password"
+                                           name="confirm_password"
+                                           placeholder="Repita su contraseña"
+                                           minlength="8"
+                                           required>
+                                    <span class="input-group-text toggle-password" onclick="togglePassword('confirm_password')">
+                                        <i class="fas fa-eye" id="confirm_password-toggle-icon"></i>
+                                    </span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <!-- Términos y Condiciones -->
+                            <div class="form-group mb-4">
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           id="terminos"
+                                           name="terminos"
+                                           required>
+                                    <label class="form-check-label" for="terminos">
+                                        Acepto los
+                                        <a href="#" class="text-primary">términos y condiciones</a>
+                                        y la
+                                        <a href="#" class="text-primary">política de privacidad</a>
+                                    </label>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <!-- Botón de Registro -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg" id="registerBtn">
+                                    <i class="fas fa-user-plus me-2"></i>
+                                    Crear Cuenta
+                                </button>
+                            </div>
+
+                            <!-- Enlaces -->
+                            <div class="text-center mt-4">
+                                <p class="mb-2">
+                                    ¿Ya tienes cuenta?
+                                    <a href="#/login" class="text-primary">Inicia sesión aquí</a>
+                                </p>
+                                <a href="#/" class="text-muted">
+                                    <i class="fas fa-arrow-left me-1"></i>
+                                    Volver al inicio
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

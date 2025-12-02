@@ -1,0 +1,354 @@
+<div class="turnos-page">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#/dashboard">
+                <i class="fas fa-building-columns me-2"></i>
+                <span>TrámitesFacil</span>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#/dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a class="nav-link active" href="#/turnos">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Mis Turnos</span>
+                </a>
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Salir</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container mt-4">
+        <!-- Filtros -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row align-items-end">
+                    <div class="col-md-3">
+                        <label for="filtroEstado" class="form-label">Estado</label>
+                        <select class="form-select" id="filtroEstado">
+                            <option value="">Todos los estados</option>
+                            <option value="confirmado">Confirmado</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="proceso">En proceso</option>
+                            <option value="completado">Completado</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filtroTramite" class="form-label">Trámite</label>
+                        <select class="form-select" id="filtroTramite">
+                            <option value="">Todos los trámites</option>
+                            <option value="dni">DNI</option>
+                            <option value="licencia">Licencia de Conducir</option>
+                            <option value="cedula">Cédula Verde</option>
+                            <option value="partida">Partida de Nacimiento</option>
+                            <option value="habilitacion">Habilitación Comercial</option>
+                            <option value="antecedentes">Certificado de Antecedentes</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filtroOficina" class="form-label">Oficina</label>
+                        <select class="form-select" id="filtroOficina">
+                            <option value="">Todas las oficinas</option>
+                            <option value="municipalidad-central">Municipalidad Central</option>
+                            <option value="centro-gestion-norte">Centro de Gestión Norte</option>
+                            <option value="centro-gestion-sur">Centro de Gestión Sur</option>
+                            <option value="registro-civil">Registro Civil</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="busqueda" class="form-label">Búsqueda</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="busqueda" placeholder="Buscar por número de turno...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Turnos -->
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    Mis Turnos
+                </h5>
+                <button class="btn btn-light btn-sm" onclick="nuevoTurno()">
+                    <i class="fas fa-plus me-1"></i>
+                    Nuevo Turno
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="tablaTurnos">
+                        <thead>
+                            <tr>
+                                <th>Número</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Trámite</th>
+                                <th>Oficina</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>T001</strong></td>
+                                <td>15/01/2024</td>
+                                <td>09:30</td>
+                                <td>DNI - Renovación</td>
+                                <td>Municipalidad Central</td>
+                                <td><span class="badge bg-success">Confirmado</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-info me-1" onclick="verDetallesTurno('T001')" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-warning me-1" onclick="cancelarTurno('T001')" title="Cancelar turno">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="descargarComprobante('T001')" title="Descargar comprobante">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>T002</strong></td>
+                                <td>18/01/2024</td>
+                                <td>14:00</td>
+                                <td>Licencia de Conducir</td>
+                                <td>Centro de Gestión Norte</td>
+                                <td><span class="badge bg-warning">Pendiente</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-info me-1" onclick="verDetallesTurno('T002')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-warning me-1" onclick="cancelarTurno('T002')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary me-1" onclick="reprogramarTurno('T002')">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>T003</strong></td>
+                                <td>20/01/2024</td>
+                                <td>10:30</td>
+                                <td>Partida de Nacimiento</td>
+                                <td>Registro Civil</td>
+                                <td><span class="badge bg-info">En proceso</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-info me-1" onclick="verDetallesTurno('T003')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger me-1" onclick="anularTurno('T003')" title="Anular turno">
+                                        <i class="fas fa-ban"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>T004</strong></td>
+                                <td>22/01/2024</td>
+                                <td>11:00</td>
+                                <td>Habilitación Comercial</td>
+                                <td>Municipalidad Central</td>
+                                <td><span class="badge bg-secondary">Completado</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-success me-1" onclick="calificarAtencion('T004')">
+                                        <i class="fas fa-star"></i>
+                                        Calificar
+                                    </button>
+                                    <button class="btn btn-sm btn-primary me-1" onclick="verDetallesTurno('T004')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary me-1" onclick="descargarComprobante('T004')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paginación -->
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                </li>
+                <li class="page-item active">
+                    <a class="page-link" href="#">1</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">2</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">3</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Siguiente</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Modal Detalles del Turno -->
+    <div class="modal fade" id="modalDetalles" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Detalles del Turno
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">Información del Turno</h6>
+                            <table class="table table-sm">
+                                <tr>
+                                    <td><strong>Número:</strong></td>
+                                    <td id="detalleNumero">T001</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fecha:</strong></td>
+                                    <td id="detalleFecha">15/01/2024</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hora:</strong></td>
+                                    <td id="detalleHora">09:30</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Trámite:</strong></td>
+                                    <td id="detalleTramite">DNI - Renovación</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Oficina:</strong></td>
+                                    <td id="detalleOficina">Municipalidad Central</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Estado:</strong></td>
+                                    <td><span class="badge bg-success">Confirmado</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">Datos del Solicitante</h6>
+                            <table class="table table-sm">
+                                <tr>
+                                    <td><strong>Nombre:</strong></td>
+                                    <td id="detalleNombre">Juan Pérez</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>DNI:</strong></td>
+                                    <td id="detalleDNI">12.345.678</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Teléfono:</strong></td>
+                                    <td id="detalleTelefono">11-1234-5678</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email:</strong></td>
+                                    <td id="detalleEmail">juan.perez@email.com</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fecha de reserva:</strong></td>
+                                    <td>10/01/2024 - 14:30</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Cerrar
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="imprimirTurno()">
+                        <i class="fas fa-print me-2"></i>
+                        Imprimir
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="enviarPorEmail()">
+                        <i class="fas fa-envelope me-2"></i>
+                        Enviar por Email
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Calificar Atención -->
+    <div class="modal fade" id="modalCalificar" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-star me-2"></i>
+                        Calificar Atención
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3">¿Cómo calificaría la atención recibida?</p>
+                    <div class="d-flex justify-content-around mb-4">
+                        <div class="text-center">
+                            <i class="fas fa-frown text-danger fa-2x"></i>
+                            <p class="mt-2">Mala</p>
+                            <div class="form-check">
+                                <input type="radio" name="calificacion" value="1" class="form-check-input">
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-meh text-warning fa-2x"></i>
+                            <p class="mt-2">Regular</p>
+                            <div class="form-check">
+                                <input type="radio" name="calificacion" value="2" class="form-check-input">
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-smile text-success fa-2x"></i>
+                            <p class="mt-2">Buena</p>
+                            <div class="form-check">
+                                <input type="radio" name="calificacion" value="3" class="form-check-input">
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-laugh-beam text-primary fa-2x"></i>
+                            <p class="mt-2">Excelente</p>
+                            <div class="form-check">
+                                <input type="radio" name="calificacion" value="4" class="form-check-input">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="comentarios" class="form-label">Comentarios (opcional)</label>
+                        <textarea class="form-control" id="comentarios" rows="3" placeholder="Deje sus comentarios aquí..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="guardarCalificacion()">
+                        <i class="fas fa-check me-2"></i>
+                        Enviar Calificación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,212 @@
+<!-- Templates unificados con CSS incluido -->
+<template id="register-template">
+    <link rel="stylesheet" href="data:text/css,base64,Ly9v+XAz8Lh+QUAAAaR++0oSQVNfYo6IC4UAAA0AzcAA0AAAAuV4AAAwhA+S13U7C1Qk9vUfEEfXoVFUMgYw" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .register-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 2rem;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .input-group-text {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #718096;
+            pointer-events: none;
+        }
+
+        .form-group .form-control {
+            padding-left: 45px;
+            color: #495057;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .text-center p {
+            margin-bottom: 0;
+        }
+
+        .text-center a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+    <div class="register-container">
+        <div class="card shadow-lg border-0">
+            <div class="card-body p-4">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    TrámitesFacil
+                </div>
+                <form id="registerForm" novalidate>
+                    <div class="form-group mb-3">
+                        <label for="nombre" class="form-label">Nombre completo *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ingrese su nombre completo" required>
+                        </div>
+                        <div class="invalid-feedback">Por favor, ingrese su nombre completo</div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="dni" class="form-label">DNI *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-id-card"></i>
+                            </span>
+                            <input type="text" class="form-control" id="dni" name="dni" placeholder="Número de DNI sin puntos ni guiones" pattern="[0-9]{7,8}" required>
+                        </div>
+                        <div class="invalid-feedback">Por favor, ingrese un DNI válido de 7 u 8 dígitos</div>
+                    </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="email" class="form-label">Correo electrónico *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-envelope"></i>
+                            </span>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="ejemplo@correo.com" required>
+                        </div>
+                        <div class="invalid-feedback">Por favor, ingrese un email válido</div>
+                    </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="password" class="form-label">Contraseña *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                        </div>
+                        <div class="input-group-text toggle-password" onclick="togglePassword('password')">
+                            <i class="fas fa-eye" id="password-toggle-icon"></i>
+                        </div>
+                        <div class="invalid-feedback">La contraseña debe tener al menos 8 caracteres</div>
+                    </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="confirm_password" class="form-label">Confirmar contraseña *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Repita su contraseña" minlength="8" required>
+                        </div>
+                        <div class="input-group-text toggle-password" onclick="togglePassword('confirm_password')">
+                            <i class="fas fa-eye" id="confirm_password-toggle-icon"></i>
+                        </div>
+                        <div class="invalid-feedback">Las contraseñas no coinciden</div>
+                    </div>
+                    </div>
+                    <div class="form-group mb-4">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="aceptaTerminos" name="terminos" required>
+                            <label class="form-check-label" for="aceptaTerminos">Acepto los términos y condiciones y la política de privacidad</label>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Crear Cuenta</button>
+                    </div>
+                </form>
+                <div class="text-center mt-4">
+                    <p>¿Ya tienes cuenta? <a href="#/login">Inicia sesión aquí</a></p>
+                    <p><a href="#/">Volver al inicio</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </template>
+</template>
+
+<template id="login-template">
+    <link rel="stylesheet" href="data:text/css,base64,Ly9v+XAz8Lh+QUAAAaR++0oSQVNfYo6IC4UAAA0AzcAA0AAAAuV4AAAwhA+S13U7C1Qk9vUfEEfXoVFUMgYw" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Cpath d="M30 5c13.807 0 25 11.193 25s-11.193 25-25S-11.193 25-25s-11.193 25z-10z' fill='%236b6b6'%3E%3Cpath d="M20 35a5 0 1 0 10 5 5 0 0-10z' fill='%236b6b6'%3E%3Cpath d="m0 8 18H18.5c8.5l-15 9C3H9.4l-8.5L-9.5H3.5s1.6S10.5C9h5.5l-15 9l9.5C10.5c9h10.5l5C8 16h5.5V15h11.5v-8v-2zm13-9c-7s-11h5.5v13l1c-12c0s1h1c9v2h18v8h-3zm4l-6h15h8v-12h10.5l13h15.11v13h16H10H10v10h6.25z' fill='%23f3f4f6'%3E%3Cpath d="m18 5h13c1.5s5-15c-0.4S-7.8945c0' fill='%236b6b6'%3E%3Cpath d="m18 17h13v-1c0H6s4m-5.5v16H13c4m5.3v9zm16v15v-4H14h10v15H10v20zm5l5.5v5H15zm-3z-10c-15zm8l8h17v10h5c7.5V20H5v12z' fill='%236b6b6'%3E%3Cpath d="M9.25 20c1.875L20 2.5v-1H18L1.1C4.6s-1.9l-7.9l15 5.8c2zm16.5l11.6H13.8c3.13v19h20l9.1zm18.5l12.1c2.5h2.5l-8.5V19zm13.5l19.2.5zM8v24H1.5c9v15.5l-14.3V15.25H1.5v15.75s-0.495a7.67.5l5.193 1.4c0z.16c1zm10c1l13h7.5V15h3s0z' fill='%236b6b6'%3E%3Cpath d="M18 14.193-7.8l15.75S10.5c6.5-1.5c-12.3v-16z' fill='%236b6b6'%3E%3Cpath d="M6 17v-1.75c1.6S1.6H1.1c15.2v-17H3.4S9.4l-16.2.5zm16.5V19.8v17.25z' fill='%236b6b6'%3E%3Cpath d="M11 8.25H2.25l0 1.25S5L4.1.6l-1.25S5H5v3.5H3.5V0.75L16 8.5v4.5L9v11.8H10.5v-7zM12.5L15.3S10.5zM19.3c8.5v14.3H19h0.5v15z' fill='%236b6b6'%3E%3Cpath d="M11 5.25H3.5v-8.25l-7.3z-2.75c5-4.5c1.8H8.5z-2V2.25l-7.3z0c' fill='%236b6b6'%3E%3Cpath d="M10.25 12.875L16 12.875v4.5l-7.3z0c' fill='%236b6b6'%3E%3Cpath d="M10.75 14.5l-1.25S5l-7.5v5.5H-1z-10c.5V13.75S1.5zm20z' fill='%236b6b6'%3E%3Cpath d="M10.75 17.5l-1.25S5.5h-8.25L-1.25z-7.5v7.5l-14c0c' fill='%236b6b6'%3E%3Cpath d="M12 14.5l-10.5c4.5L17.75c-8.5V15.5l-12.5l-16c3h3zm3.5v13.7.5zM20z' fill='%236b6b6'%3E%3Cpath d="M14 7.5c1.5v16c2.25H15.5l-11.9l-7.5v18.2.5c0' fill='%236b6b6'%3E%3Cpath d="M14 20 10.5c9.4l-17.25c-10.5c0z' fill='%236b6b6'%3E%3Cpath d="M15 16.9.5c-11.9l-9.5v15.5l-6.75L20.5z' fill='%236b6b6'%3E%3Cpath d="M18 16.5c5.5v10.5l-9.5zm15.5V13.7.5c-15c6.5zM20z' fill='%236b6b6'%3E%3Cpath d="M17 13.9c-6H5v16.5l-17.5c2.25z' fill='%236b6b6'%3E%3Cpath d="M18 11.7c-10.5V18.3.75l-13.5v15.75c-17.5c5.25z-7.5v-15.4H9.9c' fill='%236b6b6'%3E%3Cpath d="M10.5l-3c6.4H1.6c-1.25S5v-6.5c0c-1.75C4.5z-7.8L8.5V0.5z' fill='%236b6b6'%3E%3Cpath d="M6 11.25L1c1.25L0.5c1.5l2.5c2zm1.25L3.5H5v4.5L2.5z-2.5l-5c-3.5l-2.25H4.5z' fill='%236b6b6'%3E%3Cpath d="M6 11.25L1.25l1c2.5l1.25L2.5l4c-13zm5.5c2.25z-3.5L12.5z-1.75c7.5v15.5l8.75c-17.75zM20c7.5l16c1.25z' fill='%236b6b6'%3E%3Cpath d="M3.5l5v3.5L6.5c0-1.75C8.5v-15.5l5c3.5zM20z' fill='%236b6b6'%3E%3Cpath d="M2 19.25l3.5V2.5c-2.5L10z-17.5v1z' fill='%236b6b6'%3E%3Cpath d="M3 19.25 13.375L2.5L1.5c3.5l-1.75c3.5V15.5z-4c0' fill='%236b6b6'%3E%3Cpath d="m3.75 19.25l4.5l4.5V0.75c-0.5L1.5c2zM19.5z' fill='%236b6b6'%3E%3Cpath d="M3 19.25 13.75L1.75c1.5c4.5l0.75c2zM19.5c3.5V13.75c-13.75zM16c5l4.5c0' fill='%236b6b6'%3E%3Cpath d="M3.75 15.5L3.25c1.75c2zM19.5c3.5V13.75c-12.5c3.5l9.5z-2.5l-15.4H5v0.75c7.5v18.75zm-3.5v10.5z' fill='%236b6b6'%3E%3Cpath d="m3.75 17.75c-15.5l2.5c-9.5c3.5l9.5c-4.5c0c-0.5l1.75c2z-15.75L-17.75c3.5v12.5c-15.5z-10.5z' fill='%236b6b6'%3E%3Cpath d="M3.75 20 19.25L18.75c2.25z-13.75zM15.5c3.5v14.5c-13.5c5c-12.5c-15.5z-11.5z' fill='%236b6b6'%3E%3Cpath d="M3.75 22.25L22.5L15.5c3.5V17.5c-10.5z' fill='%236b6b6'%3E%3Cpath d="M4 12.5l23.25L15.75c3.5V19.5z' fill='%236b6b6'%3E%3Cpath d="m4 9.5l24.25L22.5v19.75c-11.5z-17.5c2.25z-15.25c3.5V19.75c-15.5z-14.5c0.5c0.5l0.75c2z-15.75zM20z-11.5z' fill='%236b6b6'%3E%3Cpath d="M4 16.5c3.5l25c3c-10.5z-7.5c3.5c5z-7.5v17.5c-16c5.25z-15.5z-3z-14.5c-11.5z-13.5z-12.5c0' fill='%236b6b6'%3E%3Cpath d="m4 19.5c-13.5c0'c-2.5L3.5v3c0.5l2.5l-7.5c-3.5v1.5c-15.5z-3c0z-10.5z' fill='%236b6b6'%3E%3Cpath d="m4 18.5c4c3.5L-12.5z-4.5l-0.5c' fill='%236b6b6'%3E%3Cpath d="M6 18.5c-15.5c1.5c5c1z-9.5L13.75zm20z-11.5z-12.5c-15.5z-7.5l-4.5c-15.5z-4' fill='%236b6b6'%3E%3Cpath d="M8 18.5c8.5l-1c-1.5L17.5v2.5c-9.5c0'c-2.5z-2.5l-15.5z-9.5c-5c-15.5z-8.5c-4' fill='%236b6b6'%3E%3Cpath d="M8 18.5c-12.5c5c-15.5z-4.5c0c-1.5l0' c-2.5l-15.5z-3-15.5z-2.5z-15.5v-14.5z-4c0'c-1.5l0' c-3z-2.5l-14.5z-1.5c-1.5l0' c-5z-2.5l-3.1c-0.5c-2.5l-1.5c-0.5c-5.5c-1.5l-0' c-5.5l-15.5z-3.75c-2.5L1.75c-1.5c-2.5l-14.5z-6.5c0'c-5.5l-15.5z-6.5c-3-15.5z-3.75c-2.5c-3.5l-15.5z-5.5c-3.75c-2.5l-15.5z-4.5c0' c-5.5l-15.5z-3.75c-2.5l-15.5z-5.5c-3c-1.5l0' c-5.5l-15.5z-5.5c-1.5l1-0.5c-3.5l-15.5z-5.5c-2.5l-14.5z-15.5z-5c5c-15.5z-3c-1.5l0' c-5.5l-15.5z-4c0' c-5.5l-15.5z-5.5c-3.5c-15.5z-5c5c-15.5z-4c0' c-5.5l-15.5z-5.5c-3.75c-1.5l0' c-5.5c-15.5z-5.5c-15.5z-5.5c-3.75c-1.5l0' c-5.5l-15.5z-5.5c-3.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-15.5z-5.5c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l0' c-5.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1.5l-15.5z-5.5c-1 0'0' c-5.5l0' c-5 0' c-3 10.5l-10.5l-1 0.5l0' c-3.5l10.5l0' c-3 15.5l0' c-5.5l10.5l0' c-3 8.5l0' c-5.5l8.0' c-3 15.5l0' c-3 15.5l0' c-3 5.5l0' c-3 15.5l0' c-5 5.5l0' c-5 15.5l0' c-3 15.5l0' c-3 5.5l0' c-5 5.5l0' c-5.5l0' c-5 5.5l0' c-5 5.5l0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5l0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 5 0' c-5 5 5 0' c-5 5 0' c-5 5 0' c-5 5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 0 0' c-5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 5 0' c-5 0' c-5 0' c-5 5 0' c-5 0  c-5 0' c-5 5 0' c-5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 0 c-5 0' c-5 0' c-5 5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 0' c-5 0' c-5 5 0' c-5 0' c-5 5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 00' c-5 0' c-5 0 c-5 0' c-5 0' c-5 0  c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 0' c-5 00' c-5 0' c-5 0' c-5 0 0' c-5 0 0' c-5 0' c-5 0' 0' c-5 0 0' c-5 0' c-5 0' c-5 0 0' c-5 0' c-5 0 0' c-5 0' c-5 0' c-5 0 0' c-5 0 0' c-5 0' c-5 0  c-5 0 0' c-5 0' c-5 0  c-5 0 0' c-5 0' c-5 0 0' c-5 0  c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0' c-5 0 0' c-5 0' c-5 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0' c-5 0' c-5 0 0' c-5 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0' c-5 0 0' c-5 0 0' c-5 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0' c-5 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0' c-5 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0 c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0  c-5 0 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0 c-5 0  c-5 0 0' c-5 0 0' c-5 0 0 0  c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0 0' c-5 0 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0 0' c-5 0 0 0' c-5 0 0  c-5 0 0 0' c-5 0 0 0' c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0' c-5 0 0 0 c-5 0 0  c-5 0 0 0 0 0 c-5 0 0' c-5 0 0' c-5 0 0 0' c-5 0 0  c-5 0 0 0 0 0 0  c-5 0 0 0 0' c-5 0 0' c-5 0 0 0 0 c-5 0 0 0' c-5 0 0 0  c-5 0 0 0  c-5 0 0' c-5 0 0 0  c-5 0 0 0  c-5 0 0  c-5 0 0 c-5 0 0 0  c-5 0 0 0  c-5 0 0  c-5 0 0' c-5 0 0  c-5 0 0 0  c-5 0 0 0 0  c-5 0 0 0 0' c-5 0 0 0 0' c-5 0 0 0  c-5 0 0 0 c-5 0 0  c-5 0 0  c-5 0 0  c-5 0 0 0 c-5 0 0' c-5 0 0 0 c-5 0 0 0  c-5 0 0  c-5 0 0 0 c-5 0 0 0  c-5 0 0 0' c-5 0 0' c-5 0 0 0  c-5 0 0 0  c-5 0 0  c-5 0 0 0 c-5 0 0 0  c-5 0 0' c-5 0 0 0 0 0 0 0 c-5 0 0  c-5 0 0  c-5 0 0' c-5 0 0' c-5 0 0  c-5 0 0  c-5 0 0  c-5 0 0 0 0  c-5 0 0 0 c-5 0 0  c-5 0 0 0  c-5 0 0  c-5 0 0  c-5 0 0  c-5 0 0 0  c-5 0 0' c-5 0 0  c-5 0 0  c-5 0 0 0' c-5 0 0' c-5 0 0  c-5 0 0  c-5 0 0  c-5 0 0  c-5 0 0 0  c-5 0 0  c-5 0 0 0  c-5 0 0  c-5 0 0 0  c-5 0 0 0' c-5 0 0  c-5 0 0 0  c-5 0 0 0  c-5 0 0  c-5 0 0 0 0  c-5 0 0  c-5 0 0 0' c-5 0 0 0  c-5 0 0 0 c-5 0 0 0 0 0  c-5 0 0 0 0  c-5 0 0  c-5 0 0 0  c-5 0 0 0  c-5 0 0  c-5 0 0 0 0 0 0 c-5 0 0 0  c-5 0 0 0 0 c-5 0 0 0 c-5 0 0 0 0 0 0  c-5 0 0 0 0 0  c-5 0 0 0 0 0 c-5 0 0 0  c-5 0 0 0 0  c-5 0 0 0 0 c-5 0 0  c-5 0 0 0 0 0 0 0 0 0 0 0  c-5 0 0 0 c-5 0 0 0  c-5 0 0 0 0 0 c-5 0 0 0 0 c-5 0 0 0 0 c-5 0 0 0 0  c-5 0 0 0 0  c-5 0 0 0 0  c-5 0 0 0 0 0 0 0 0  c-5 0 0 0 0 0 c-5 0 0 0 0 0 0 0 0 0 0 0 0 0 c-5 0 0 0 0 0 0 0 c-5 0 0 0 0 0  c-5 0 0 0 0 0 0  c-5 0 0 0 0 0 0 0 0 0 0 c-5 0 0 0 0 0 0 0 0 0 0 0 0 0  c-5 0 0 0 0 0 0 0 0 0 0 0 0 0  c-5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0' 0 0 0 0 0 0 0 0 0 0 0 c-5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0) - Mándares de CSS
+    </style>
+</template>

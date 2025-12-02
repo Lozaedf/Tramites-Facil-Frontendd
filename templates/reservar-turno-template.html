@@ -1,0 +1,403 @@
+<div class="reservar-turno-page">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#/dashboard">
+                <i class="fas fa-building-columns me-2"></i>
+                <span>TrámitesFacil</span>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#/dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a class="nav-link active" href="#/reservar-turno">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Reservar Turno</span>
+                </a>
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Salir</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container mt-4">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="#/dashboard">Inicio</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Reservar Turno</li>
+            </ol>
+        </nav>
+
+        <!-- Alertas Informativas -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-info d-flex align-items-center" role="alert">
+                    <i class="fas fa-info-circle me-3"></i>
+                    <div>
+                        <strong>Sistema de Reserva de Turnos</strong>
+                        <p class="mb-0">Seleccione el trámite y la oficina donde desea realizar su gestión. Podrá ver la disponibilidad en tiempo real.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de Reserva -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calendar-plus me-2"></i>
+                            Nueva Reserva de Turno
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="reservarTurnoForm" novalidate>
+                            <!-- Datos Personales -->
+                            <div class="section-title mb-4">
+                                <h6>
+                                    <i class="fas fa-user me-2"></i>
+                                    Datos Personales
+                                </h6>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="nombre" class="form-label">Nombre completo *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-user"></i>
+                                        </span>
+                                        <input type="text" class="form-control" id="nombre" name="nombre"
+                                               placeholder="Ingrese su nombre completo" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="dni" class="form-label">DNI *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-id-card"></i>
+                                        </span>
+                                        <input type="text" class="form-control" id="dni" name="dni"
+                                               placeholder="Número de DNI" pattern="[0-9]{7,8}" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="telefono" class="form-label">Teléfono *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-phone"></i>
+                                        </span>
+                                        <input type="tel" class="form-control" id="telefono" name="telefono"
+                                               placeholder="Número con código de área" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-envelope"></i>
+                                        </span>
+                                        <input type="email" class="form-control" id="email" name="email"
+                                               placeholder="correo@ejemplo.com" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Selección de Trámite -->
+                            <div class="section-title mb-4">
+                                <h6>
+                                    <i class="fas fa-tasks me-2"></i>
+                                    Selección de Trámite
+                                </h6>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="tramite" class="form-label">Tipo de Trámite *</label>
+                                    <select class="form-select" id="tramite" name="tramite" required>
+                                        <option value="">Seleccione...</option>
+                                        <option value="dni">DNI y Documentación</option>
+                                        <option value="licencia">Licencia de Conducir</option>
+                                        <option value="cedula">Cédula Verde</option>
+                                        <option value="pasaporte">Pasaporte</option>
+                                        <option value="partida">Partida de Nacimiento</option>
+                                        <option value="matrimonio">Matrimonio</option>
+                                        <option value="habilitacion">Habilitación Comercial</option>
+                                        <option value="construccion">Permisos de Obra</option>
+                                        <option value="seguridad">Certificado de Antecedentes</option>
+                                        <option value="salud">Certificados Médicos</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="motivo" class="form-label">Motivo (opcional)</label>
+                                    <textarea class="form-control" id="motivo" name="motivo" rows="2"
+                                              placeholder="Describa brevemente el motivo de su visita"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Selección de Oficina -->
+                            <div class="section-title mb-4">
+                                <h6>
+                                    <i class="fas fa-building me-2"></i>
+                                    Selección de Oficina
+                                </h6>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="oficina" class="form-label">Oficina *</label>
+                                    <select class="form-select" id="oficina" name="oficina" required>
+                                        <option value="">Seleccione...</option>
+                                        <optgroup label="Centro">
+                                            <option value="municipalidad-central">Municipalidad Central</option>
+                                            <option value="registro-civil">Registro Civil</option>
+                                            <option value="rentas">Dirección de Rentas</option>
+                                        </optgroup>
+                                        <optgroup label="Norte">
+                                            <option value="centro-gestion-norte">Centro de Gestión Norte</option>
+                                            <option value="comisaria-norte">Comisaría Norte</option>
+                                        </optgroup>
+                                        <optgroup label="Sur">
+                                            <option value="centro-gestion-sur">Centro de Gestión Sur</option>
+                                            <option value="comisaria-sur">Comisaría Sur</option>
+                                        </optgroup>
+                                        <optgroup label="Este">
+                                            <option value="centro-gestion-este">Centro de Gestión Este</option>
+                                        </optgroup>
+                                        <optgroup label="Oeste">
+                                            <option value="centro-gestion-oeste">Centro de Gestión Oeste</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="preferencia" class="form-label">Preferencia de Horario</label>
+                                    <select class="form-select" id="preferencia" name="preferencia">
+                                        <option value="primero">Primer turno disponible</option>
+                                        <option value="manana">Mañana (8:00 - 12:00)</option>
+                                        <option value="tarde">Tarde (13:00 - 17:00)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Disponibilidad -->
+                            <div class="section-title mb-4">
+                                <h6>
+                                    <i class="fas fa-calendar-alt me-2"></i>
+                                    Disponibilidad de Turnos
+                                </h6>
+                            </div>
+
+                            <div class="alert alert-info" id="disponibilidadInfo">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Seleccione oficina para ver disponibilidad</strong>
+                                <p class="mb-0">Podrá ver los turnos disponibles en tiempo real una vez seleccionada la oficina.</p>
+                            </div>
+
+                            <!-- Calendario de Turnos -->
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="mb-3">Seleccione una fecha</h6>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Mes</label>
+                                                    <select class="form-select" id="mes">
+                                                        <option value="1">Enero</option>
+                                                        <option value="2">Febrero</option>
+                                                        <option value="3">Marzo</option>
+                                                        <option value="4">Abril</option>
+                                                        <option value="5">Mayo</option>
+                                                        <option value="6">Junio</option>
+                                                        <option value="7">Julio</option>
+                                                        <option value="8">Agosto</option>
+                                                        <option value="9">Septiembre</option>
+                                                        <option value="10">Octubre</option>
+                                                        <option value="11">Noviembre</option>
+                                                        <option value="12">Diciembre</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Día</label>
+                                                    <select class="form-select" id="dia">
+                                                        <!-- Se llenará dinámicamente -->
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label class="form-label">Horarios Disponibles</label>
+                                                    <div class="time-slots-grid" id="timeSlots">
+                                                        <div class="alert alert-warning text-center">
+                                                            <i class="fas fa-clock me-2"></i>
+                                                            Seleccione fecha y oficina para ver los horarios disponibles
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Términos y Condiciones -->
+                            <div class="form-check mb-4">
+                                <input type="checkbox" class="form-check-input" id="aceptaTerminos" name="aceptaTerminos" required>
+                                <label class="form-check-label" for="aceptaTerminos">
+                                    Acepto los términos y condiciones y me comprometo a presentarme con la documentación requerida en la fecha y hora asignadas.
+                                </label>
+                            </div>
+
+                            <!-- Botones de Acción -->
+                            <div class="d-flex justify-content-between">
+                                <a href="#/dashboard" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-primary btn-lg" id="btnReservar">
+                                    <i class="fas fa-calendar-check me-2"></i>
+                                    Reservar Turno
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- Panel Lateral -->
+            <div class="col-lg-4">
+                <!-- Información Útil -->
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Información Útil
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-3">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Sin turno previo</strong>
+                                <p class="mb-0">No es necesario tener turno previo para realizar la mayoría de los trámites.</p>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Documentación requerida</strong>
+                                <p class="mb-0">Se le indicará la documentación necesaria al confirmar su turno.</p>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Tiempo de espera</strong>
+                                <p class="mb-0">El tiempo de espera promedio es de 15-20 minutos.</p>
+                            </li>
+                            <li>
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Confirmación</strong>
+                                <p class="mb-0">Recibirá un email con la confirmación de su turno.</p>
+                            </li>
+                        </ul>
+
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Importante:</strong> Presentarse con 10 minutos de antelación.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Próximos Turnos -->
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>
+                            Mis Próximos Turnos
+                        </h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">DNI - Renovación</h6>
+                                    <p class="mb-0 text-muted">Municipalidad Central</p>
+                                    <small class="text-muted"><i class="fas fa-calendar me-1"></i> 15/01/2024 - 09:30</small>
+                                </div>
+                                <span class="badge bg-success">Confirmado</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">Licencia de Conducir</h6>
+                                    <p class="mb-0 text-muted">Centro de Gestión Norte</p>
+                                    <small class="text-muted"><i class="fas fa-calendar me-1"></i> 18/01/2024 - 14:00</small>
+                                </div>
+                                <span class="badge bg-info">Pendiente</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">Partida de Nacimiento</h6>
+                                    <p class="mb-0 text-muted">Registro Civil</p>
+                                    <small class="text-muted"><i class="fas fa-calendar me-1"></i> 22/01/2024 - 10:30</small>
+                                </div>
+                                <span class="badge bg-warning">En espera</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer text-center">
+                            <a href="#/mis-turnos" class="btn btn-outline-primary">
+                                Ver todos mis turnos
+                                <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacto de Soporte -->
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h6 class="mb-0">
+                            <i class="fas fa-headset me-2"></i>
+                            ¿Necesita Ayuda?
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">Si tiene dudas o necesita asistencia con su reserva, puede contactarnos:</p>
+
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-phone text-primary me-2"></i>
+                                <strong>Teléfono:</strong> (011) 1234-5678
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-envelope text-primary me-2"></i>
+                                <strong>Email:</strong> soporte@tramitesfacil.gob.ar
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-clock text-primary me-2"></i>
+                                <strong>Horario:</strong> Lunes a Viernes de 8:00 a 16:00 hs
+                            </li>
+                            <li>
+                                <i class="fas fa-comment text-primary me-2"></i>
+                                <strong>Chat en línea:</strong> Disponible 24/7
+                                <button class="btn btn-sm btn-primary ms-2" onclick="abrirChat()">
+                                    <i class="fas fa-comment-dots"></i>
+                                    Iniciar Chat
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

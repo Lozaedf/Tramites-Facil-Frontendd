@@ -1,0 +1,375 @@
+<div class="citas-page">
+    <!-- Header con navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#/dashboard">
+                <i class="fas fa-building"></i> TrámitesFacil
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#/dashboard">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                <a class="nav-link" href="#/citas">
+                    <i class="fas fa-calendar-alt"></i> Mis Citas
+                </a>
+                <a class="nav-link" href="#" onclick="simpleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container mt-4">
+        <!-- Banner principal -->
+        <div class="card shadow-sm bg-gradient-primary text-white mb-4">
+            <div class="card-body text-center py-4">
+                <h2 class="mb-2">
+                    <i class="fas fa-calendar-check"></i> Sistema de Citas
+                </h2>
+                <p class="mb-0">Agende su cita de forma rápida y sencilla</p>
+            </div>
+        </div>
+
+        <!-- Progreso de agendado -->
+        <div id="progresoCita" class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="progressbar">
+                            <li class="active" id="paso1">
+                                <span>1. Selección de Oficina</span>
+                            </li>
+                            <li id="paso2">
+                                <span>2. Selección de Fecha y Hora</span>
+                            </li>
+                            <li id="paso3">
+                                <span>3. Datos Personales</span>
+                            </li>
+                            <li id="paso4">
+                                <span>4. Confirmación</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paso 1: Selección de Oficina -->
+        <div id="pasoSeleccionOficina" class="step-content">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-map-marker-alt"></i> Paso 1: Seleccione una Oficina
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Filtros -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Buscar por servicio</label>
+                            <select class="form-select" id="servicioBusqueda">
+                                <option value="">Todos los servicios</option>
+                                <option value="tramites">Trámites Generales</option>
+                                <option value="dni">DNI y Documentación</option>
+                                <option value="licencias">Licencias de Conducir</option>
+                                <option value="comercio">Habilitaciones Comerciales</option>
+                                <option value="obra">Permisos de Obra</option>
+                                <option value="seguridad">Seguridad Ciudadana</option>
+                                <option value="salud">Servicios de Salud</option>
+                                <option value="educacion">Educación</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Buscar por zona</label>
+                            <select class="form-select" id="zonaBusqueda">
+                                <option value="">Todas las zonas</option>
+                                <option value="centro">Centro</option>
+                                <option value="norte">Zona Norte</option>
+                                <option value="sur">Zona Sur</option>
+                                <option value="este">Zona Este</option>
+                                <option value="oeste">Zona Oeste</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Lista de oficinas -->
+                    <div id="listaOficinasCita" class="row">
+                        <!-- Las oficinas se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paso 2: Selección de Fecha y Hora -->
+        <div id="pasoSeleccionFecha" class="step-content d-none">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calendar-alt"></i> Paso 2: Seleccione Fecha y Hora
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Información de la oficina seleccionada -->
+                    <div class="alert alert-info" id="infoOficinaSeleccionada">
+                        <strong>Oficina seleccionada:</strong> <span id="nombreOficinaSeleccionada"></span><br>
+                        <strong>Dirección:</strong> <span id="direccionOficinaSeleccionada"></span><br>
+                        <strong>Servicio:</strong> <span id="servicioSeleccionado"></span>
+                    </div>
+
+                    <!-- Calendario -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6>Seleccione una fecha</h6>
+                            <div id="calendarioCita" class="calendar-container">
+                                <!-- El calendario se generará dinámicamente -->
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>Horarios disponibles</h6>
+                            <div id="horariosDisponibles" class="time-slots">
+                                <!-- Los horarios se cargarán dinámicamente -->
+                                <div class="text-muted text-center py-3">
+                                    <i class="fas fa-clock fa-2x mb-2"></i>
+                                    <p>Seleccione una fecha para ver los horarios disponibles</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paso 3: Datos Personales -->
+        <div id="pasoDatosPersonales" class="step-content d-none">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user"></i> Paso 3: Complete sus Datos
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Resumen de la cita -->
+                    <div class="alert alert-success mb-4">
+                        <h6>Resumen de su cita</h6>
+                        <p class="mb-1"><strong>Oficina:</strong> <span id="resumenOficina"></span></p>
+                        <p class="mb-1"><strong>Fecha:</strong> <span id="resumenFecha"></span></p>
+                        <p class="mb-0"><strong>Hora:</strong> <span id="resumenHora"></span></p>
+                    </div>
+
+                    <!-- Formulario de datos -->
+                    <form id="datosCitaForm">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre completo *</label>
+                                <input type="text" class="form-control" id="nombreCita" required>
+                                <div class="invalid-feedback">Por favor, ingrese su nombre completo</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">DNI *</label>
+                                <input type="text" class="form-control" id="dniCita" pattern="[0-9]{7,8}" required>
+                                <div class="invalid-feedback">DNI inválido (debe tener 7 u 8 dígitos)</div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="emailCita" required>
+                                <div class="invalid-feedback">Por favor, ingrese un email válido</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Teléfono *</label>
+                                <input type="tel" class="form-control" id="telefonoCita" pattern="[0-9]{10}" required>
+                                <div class="invalid-feedback">Teléfono inválido</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Motivo de la cita</label>
+                            <textarea class="form-control" id="motivoCita" rows="3" placeholder="Describa brevemente el motivo de su cita..."></textarea>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">¿Cómo se enteró de nosotros?</label>
+                                <select class="form-select" id="comoSeEntero">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="web">Página web municipal</option>
+                                    <option value="redes">Redes sociales</option>
+                                    <option value="recomendacion">Recomendación</option>
+                                    <option value="publicidad">Publicidad</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Preferencia de contacto</label>
+                                <select class="form-select" id="preferenciaContacto">
+                                    <option value="email">Email</option>
+                                    <option value="telefono">Teléfono</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Opciones adicionales -->
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="recordatorioEmail" checked>
+                                <label class="form-check-label" for="recordatorioEmail">
+                                    Recibir recordatorio por email 24 horas antes
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="recordatorioSms">
+                                <label class="form-check-label" for="recordatorioSms">
+                                    Recibir recordatorio por SMS 24 horas antes
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="confirmacionInmediata" checked>
+                                <label class="form-check-label" for="confirmacionInmediata">
+                                    Enviar confirmación inmediata
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Términos -->
+                        <div class="alert alert-warning">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="aceptaTerminosCita" required>
+                                <label class="form-check-label" for="aceptaTerminosCita">
+                                    Acepto los términos y condiciones y me comprometo a presentarme en la fecha y hora acordadas *
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paso 4: Confirmación -->
+        <div id="pasoConfirmacion" class="step-content d-none">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-check-circle"></i> Paso 4: Confirme su Cita
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Resumen completo -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="mb-3">Detalles de la Cita</h6>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Número de Cita:</strong></td>
+                                            <td id="numeroCitaGenerado"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Oficina:</strong></td>
+                                            <td id="confirmacionOficina"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Dirección:</strong></td>
+                                            <td id="confirmacionDireccion"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Fecha:</strong></td>
+                                            <td id="confirmacionFecha"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hora:</strong></td>
+                                            <td id="confirmacionHora"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Solicitante:</strong></td>
+                                            <td id="confirmacionSolicitante"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>DNI:</strong></td>
+                                            <td id="confirmacionDNI"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Contacto:</strong></td>
+                                            <td id="confirmacionContacto"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-info-circle"></i> Importante</h6>
+                                <ul class="mb-0 small">
+                                    <li>Llegue 10 minutos antes</li>
+                                    <li>Traiga su DNI original</li>
+                                    <li>Documentación requerida</li>
+                                    <li>Si no puede asistir, cancele con 24hs de anticipación</li>
+                                </ul>
+                            </div>
+
+                            <!-- Código QR -->
+                            <div class="text-center mt-3">
+                                <div class="bg-light p-3 rounded">
+                                    <i class="fas fa-qrcode fa-4x text-muted mb-2"></i>
+                                    <p class="small mb-0">Código QR de la cita</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-secondary" onclick="citasManager.anteriorPaso()">
+                            <i class="fas fa-arrow-left"></i> Anterior
+                        </button>
+                        <div>
+                            <button type="button" class="btn btn-outline-success" onclick="citasManager.enviarConfirmacion()">
+                                <i class="fas fa-envelope"></i> Enviar a Email
+                            </button>
+                            <button type="button" class="btn btn-outline-primary" onclick="citasManager.agregarCalendario()">
+                                <i class="fas fa-calendar-plus"></i> Agendar
+                            </button>
+                            <button type="button" class="btn btn-success" onclick="citasManager.confirmarCita()">
+                                <i class="fas fa-check"></i> Confirmar Cita
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje de éxito -->
+        <div id="mensajeExitoCita" class="step-content d-none">
+            <div class="card shadow-sm">
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-calendar-check text-success" style="font-size: 5rem;"></i>
+                    </div>
+                    <h3 class="mb-3">¡Cita Agendada Exitosamente!</h3>
+                    <p class="text-muted mb-4">Su cita ha sido confirmada y le hemos enviado un email con todos los detalles.</p>
+
+                    <div class="alert alert-success d-inline-block">
+                        <h6>Número de Cita</h6>
+                        <h4 id="codigoCitaFinal" class="mb-0"></h4>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                        <button type="button" class="btn btn-primary" onclick="citasManager.verMisCitas()">
+                            <i class="fas fa-list"></i> Ver Mis Citas
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" onclick="citasManager.nuevaCita()">
+                            <i class="fas fa-plus"></i> Agendar Otra Cita
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="window.location.hash='#/dashboard'">
+                            <i class="fas fa-home"></i> Ir al Inicio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
